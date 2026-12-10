@@ -1,1 +1,2 @@
-import{readFileSync,readdirSync,writeFileSync}from"node:fs";let I=process.env.MAKEFUN_INPUT_DIR||"/input",O=process.env.MAKEFUN_OUTPUT_DIR||"/output",f=readdirSync(I)[0],s=readFileSync(I+"/"+f,"utf8").split("\n"),o=[];o=s.slice(1,1+ +s[0]).map(x=>x.replace(/(.)\1*/g,m=>m.length+m[0]));writeFileSync(O+"/"+f.slice(0,-3)+".out",o.join("\n"))
+const I=process.env.MAKEFUN_INPUT_DIR||'/input',O=process.env.MAKEFUN_OUTPUT_DIR||'/output',f=require('fs').readdirSync(I)[0];
+require('fs').writeFileSync(O+'/'+f.slice(0,-2)+'out',require('fs').readFileSync(I+'/'+f,'utf8').split('\n').slice(1).join('\n').replace(/(.)\1*/g,m=>m.length+m[0]))
